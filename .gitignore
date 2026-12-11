@@ -1,29 +1,29 @@
-
-# Private keys
+# Private keys and key containers
 *.key
-*.pem
+*.key.pem
 *.p12
 *.pfx
 *.p8
+**/private/
 
 # Secrets
 .env
-**/passphrase*
-**/token*
-
-# Private CA directories
-root-ca/private/
-issuing-ca/private/
-
-# Other private keys
-server/*.key
-branches/**/*.key
-report-signer/*.key
+.env.*
+!.env.example
+**/*passphrase*
+**/*token*
 
 # Python generated files
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
+
+# OpenSSL temporary and backup files
+*.old
+*.old.*
+*.attr.old
+*.srl
 
 # Operating system and editor files
 .DS_Store
