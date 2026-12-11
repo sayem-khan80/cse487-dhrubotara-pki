@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhrubotara | Secure Diagnostic Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#102b46;color:white;padding:24px 7%}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#cbd5e1}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
+.label{color:#64748b;font-size:13px}
+.value{font-size:21px;font-weight:bold;margin-top:12px}
+h2{margin-top:35px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #e2e8f0}
+th{background:#e8eef5}
+button{background:#1769aa;color:white;border:0;padding:10px 16px;border-radius:7px;cursor:pointer}
+#message{color:#64748b;margin:12px 0}
+footer{text-align:center;color:#64748b;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>Dhrubotara Diagnostics Ltd.</h1>
+<p>Secure Diagnostic Management Portal | TLS + Mutual TLS</p>
+</header>
+<main>
+<div class="cards">
+<div class="card"><div class="label">API STATUS</div><div class="value" id="health">Loading...</div></div>
+<div class="card"><div class="label">AUTHENTICATED CLIENT</div><div class="value" id="client">Loading...</div></div>
+<div class="card"><div class="label">TOTAL REPORTS</div><div class="value" id="count">Loading...</div></div>
+</div>
+<h2>Diagnostic Reports</h2>
+<button onclick="loadReports()">Refresh Reports</button>
+<div id="message">Loading reports...</div>
+<table>
+<thead><tr><th>Patient Ref</th><th>Test Type</th><th>Result</th><th>Report Date</th><th>Submitted By</th></tr></thead>
+<tbody id="reports"></tbody>
+</table>
+</main>
+<footer>Dhrubotara Secure PKI Demonstration | CSE487</footer>
+<script>
+async function loadDashboard(){
+ try{
+  const h=await fetch('/api/health');
+  const health=await h.json();
+  document.getElementById('health').textContent=health.status;
+  const c=await fetch('/api/client');
+  const client=await c.json();
+  document.getElementById('client').textContent=client.client_identity;
+ }catch(e){
+  document.getElementById('health').textContent='Unavailable';
+  document.getElementById('client').textContent='Authentication required';
+ }
+}
+async function loadReports(){
+ const message=document.getElementById('message');
+ const body=document.getElementById('reports');
+ message.textContent='Loading...';
+ body.innerHTML='';
+ try{
+  const response=await fetch('/api/reports');
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const reports=data.reports || [];
+  document.getElementById('count').textContent=reports.length;
+  if(!reports.length){message.textContent='No reports found.';return;}
+  message.textContent='Reports loaded successfully.';
+  for(const item of reports){
+   const r=item.report || {};
+   const row=document.createElement('tr');
+   [r.patient_ref,r.test_type,r.result,r.report_date,item.submitted_by].forEach(value=>{
+    const cell=document.createElement('td');
+    cell.textContent=value || '-';
+    row.appendChild(cell);
+   });
+   body.appendChild(row);
+  }
+ }catch(e){message.textContent='Could not load reports: '+e.message;}
+}
+loadDashboard();
+loadReports();
+</script>
+</body>
+</html>

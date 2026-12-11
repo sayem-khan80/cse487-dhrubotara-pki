@@ -39,8 +39,22 @@ class SecureHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; "
+                         "style-src 'self' 'unsafe-inline'; "
+                         "script-src 'self' 'unsafe-inline'; "
+                         "frame-ancestors 'none'; "
+                         "base-uri 'none'; form-action 'self'")
+        self.send_header("Permissions-Policy",
+                         "camera=(), microphone=(), geolocation=()")
         self.end_headers()
-        self.wfile.write(body)
+
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            print("[HTTPS] Client disconnected before response completed.")
 
     def get_authenticated_client(self):
         cert = self.connection.getpeercert()
@@ -56,6 +70,46 @@ class SecureHandler(BaseHTTPRequestHandler):
 
         if not client:
             self.send_json(401, {"error": "Client certificate required"})
+            return
+
+        if path == "/":
+            try:
+                html = Path("portal/index.html").read_text(encoding="utf-8")
+                body = html.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("X-Frame-Options", "DENY")
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("Content-Security-Policy",
+                                 "default-src 'self'; "
+                                 "style-src 'self' 'unsafe-inline'; "
+                                 "script-src 'self' 'unsafe-inline'; "
+                                 "frame-ancestors 'none'; "
+                                 "base-uri 'none'; form-action 'self'")
+                self.send_header("Permissions-Policy",
+                                 "camera=(), microphone=(), geolocation=()")
+                self.end_headers()
+
+                try:
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError):
+                    print("[HTTPS] Client disconnected before portal loaded.")
+            except OSError:
+                self.send_json(500, {"error": "Portal unavailable"})
+            return
+
+        if path == "/api/reports":
+            try:
+                reports = []
+                REPORT_DIR.mkdir(parents=True, exist_ok=True)
+                for report_file in sorted(REPORT_DIR.glob("*.json")):
+                    reports.append(json.loads(report_file.read_text(encoding="utf-8")))
+                self.send_json(200, {"total": len(reports), "reports": reports})
+            except (OSError, json.JSONDecodeError):
+                self.send_json(500, {"error": "Could not read reports"})
             return
 
         if path == "/api/health":
@@ -92,13 +146,40 @@ class SecureHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-
-            if length <= 0 or length > MAX_BODY_SIZE:
-                self.send_json(413, {
-                    "error": "Invalid report size"
+            if self.headers.get("Transfer-Encoding"):
+                self.send_json(400, {
+                    "error": "Transfer-Encoding is not supported"
                 })
                 return
+
+            raw_length = self.headers.get("Content-Length")
+
+            if raw_length is None:
+                self.send_json(411, {
+                    "error": "Content-Length header required"
+                })
+                return
+
+            try:
+                length = int(raw_length)
+            except (TypeError, ValueError):
+                self.send_json(400, {
+                    "error": "Invalid Content-Length"
+                })
+                return
+
+            if length <= 0:
+                self.send_json(400, {
+                    "error": "Report body must not be empty"
+                })
+                return
+
+            if length > MAX_BODY_SIZE:
+                self.send_json(413, {
+                    "error": "Report exceeds maximum allowed size"
+                })
+                return
+
 
             if self.headers.get_content_type() != "application/json":
                 self.send_json(415, {
