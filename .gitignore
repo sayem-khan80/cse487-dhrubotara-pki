@@ -29,3 +29,9 @@ venv/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# OpenSSL CA database and runtime files
+**/index.txt*
+**/serial
+**/crlnumber
+**/newcerts/
