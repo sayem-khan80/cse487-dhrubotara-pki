@@ -35,3 +35,8 @@ Thumbs.db
 **/serial
 **/crlnumber
 **/newcerts/
+
+# Local backups and diagnostic submissions
+backups/
+portal/submissions/*
+!portal/submissions/.gitkeep
