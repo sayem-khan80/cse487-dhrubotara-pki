@@ -53,10 +53,10 @@ client_pass = getpass.getpass(
 )
 
 # Helper: perform a complete HTTPS request and read the response
-def https_request(ctx):
+def https_request(ctx, hostname="portal.dhrubotara.test"):
     with socket.create_connection((HOST, PORT), timeout=5) as raw:
         with ctx.wrap_socket(
-            raw, server_hostname="portal.dhrubotara.test"
+            raw, server_hostname=hostname
         ) as conn:
             conn.settimeout(5)
             conn.sendall(
@@ -96,7 +96,28 @@ except Exception as e:
     report("Valid Client02 mTLS", False, str(e))
 
 
-# TEST 3: Connection without a client certificate
+# TEST 3: Hostname mismatch rejection
+try:
+    ctx = ssl.create_default_context(cafile=ROOT)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    ctx.load_cert_chain(
+        "client02/certs/client02.fullchain.pem",
+        "client02/private/client02.key.pem",
+        password=client_pass
+    )
+
+    https_request(ctx, hostname="wrong.dhrubotara.test")
+    report("Hostname mismatch rejection", False,
+           "Client accepted an invalid server hostname")
+
+except ssl.SSLCertVerificationError as e:
+    report("Hostname mismatch rejection", True, e.verify_message)
+
+except Exception as e:
+    report("Hostname mismatch rejection", False, str(e))
+
+
+# TEST 4: Connection without a client certificate
 try:
     ctx = ssl.create_default_context(cafile=ROOT)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
@@ -116,7 +137,7 @@ except Exception as e:
     report("No client certificate rejection", False, str(e))
 
 
-# TEST 4: Untrusted rogue client certificate
+# TEST 5: Untrusted rogue client certificate
 try:
     ctx = ssl.create_default_context(cafile=ROOT)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
@@ -143,7 +164,7 @@ except Exception as e:
     report("Untrusted rogue client rejection", False, str(e))
 
 
-# TEST 5: Revoked Client01 certificate
+# TEST 6: Revoked Client01 certificate
 r = command([
     "openssl", "verify", "-crl_check",
     "-CAfile", ROOT,
@@ -158,7 +179,7 @@ revoked = (
 report("Revoked Client01 certificate rejection",
        revoked, r.stdout + r.stderr)
 
-# TEST 6: Original signed PDF
+# TEST 7: Original signed PDF
 pyhanko = shutil.which("pyhanko") or ".venv/bin/pyhanko"
 r = command([
     pyhanko, "sign", "validate",
@@ -174,7 +195,7 @@ original_valid = (
 report("Original PDF signature validation",
        original_valid, r.stdout + r.stderr)
 
-# TEST 7: Byte-tampered PDF
+# TEST 8: Byte-tampered PDF
 r = command([
     pyhanko, "sign", "validate",
     "--trust", ROOT,
