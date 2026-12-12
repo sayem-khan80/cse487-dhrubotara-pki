@@ -89,7 +89,7 @@ try:
     response = https_request(ctx)
     report(
         "Valid Client02 mTLS",
-        "HTTP/1.0 200" in response and '"status": "SUCCESS"' in response,
+        "HTTP/1.0 200" in response and "Dhrubotara Diagnostics Ltd." in response,
         response[:500] if response else "No HTTP response received"
     )
 except Exception as e:
