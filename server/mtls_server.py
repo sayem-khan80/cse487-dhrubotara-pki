@@ -235,6 +235,21 @@ class SecureHandler(BaseHTTPRequestHandler):
                 })
                 return
 
+            # Validate the actual calendar date (YYYY-MM-DD).
+            try:
+                parsed_date = datetime.strptime(
+                    report["report_date"], "%Y-%m-%d"
+                ).date()
+
+                if parsed_date.isoformat() != report["report_date"]:
+                    raise ValueError("Invalid date format")
+
+            except ValueError:
+                self.send_json(400, {
+                    "error": "Invalid report_date. Use a valid YYYY-MM-DD date."
+                })
+                return
+
             report_id = str(uuid.uuid4())
 
             saved_report = {

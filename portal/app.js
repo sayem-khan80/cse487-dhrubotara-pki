@@ -96,6 +96,21 @@ document.getElementById('reportForm').addEventListener('submit', async function(
         report_date: document.getElementById('report_date').value
     };
 
+    if (Object.values(report).some(value => !value.trim())) {
+        message.textContent = 'Error: All fields are required.';
+        return;
+    }
+
+    if (Object.values(report).some(value => value.length > 200)) {
+        message.textContent = 'Error: Each field must be 200 characters or fewer.';
+        return;
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(report.report_date)) {
+        message.textContent = 'Error: Invalid report date format.';
+        return;
+    }
+
     try {
         const response = await fetch('/api/reports', {
             method: 'POST',

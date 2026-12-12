@@ -91,6 +91,45 @@ check(
     "415"
 )
 
+# Test 4: Invalid calendar date
+check(
+    "Invalid calendar date",
+    json.dumps({
+        "patient_ref": "DATE-TEST-001",
+        "test_type": "Blood Test",
+        "result": "Normal",
+        "report_date": "2026-99-45"
+    }).encode(),
+    "application/json",
+    "400"
+)
+
+# Test 5: Invalid leap-year date
+check(
+    "Invalid leap-year date",
+    json.dumps({
+        "patient_ref": "DATE-TEST-002",
+        "test_type": "Blood Test",
+        "result": "Normal",
+        "report_date": "2026-02-29"
+    }).encode(),
+    "application/json",
+    "400"
+)
+
+# Test 6: Valid calendar date
+check(
+    "Valid calendar date",
+    json.dumps({
+        "patient_ref": "DATE-TEST-003",
+        "test_type": "Blood Test",
+        "result": "Normal",
+        "report_date": "2026-12-12"
+    }).encode(),
+    "application/json",
+    "201"
+)
+
 # Test 4: Oversized request
 try:
     with socket.create_connection((HOST, PORT), timeout=10) as raw:
