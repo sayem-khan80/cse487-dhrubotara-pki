@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #102b46;
+    color: white;
+    padding: 24px 7%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 7px 0 0;
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.value {
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+h2 {
+    margin-top: 35px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #e8eef5;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#message {
+    color: #64748b;
+    margin: 12px 0;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+}
+
+/* Diagnostic Report Form */
+#reportForm {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+#reportForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#reportForm label {
+    font-weight: 600;
+    color: #334155;
+}
+
+#reportForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#reportForm button {
+    grid-column: 1 / -1;
+    width: fit-content;
+    padding: 12px 24px;
+}
+
+@media (max-width: 600px) {
+    #reportForm {
+        grid-template-columns: 1fr;
+    }
+}

@@ -101,6 +101,35 @@ class SecureHandler(BaseHTTPRequestHandler):
                 self.send_json(500, {"error": "Portal unavailable"})
             return
 
+        if path in ("/style.css", "/app.js"):
+            asset = Path("portal") / path.lstrip("/")
+
+            content_type = (
+                "text/css; charset=utf-8"
+                if path == "/style.css"
+                else "application/javascript; charset=utf-8"
+            )
+
+            try:
+                body = asset.read_bytes()
+            except FileNotFoundError:
+                self.send_json(404, {"error": "Static file not found"})
+                return
+
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                print("[HTTPS] Client disconnected while loading static file")
+
+            return
+
         if path == "/api/reports":
             try:
                 reports = []
