@@ -1,0 +1,51 @@
+DHRUBOTARA DIAGNOSTICS LTD.
+EX2 - Token-Backed Certificate Authority
+========================================
+
+OpenSSL Version:
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+
+SoftHSM Token:
+Available slots:
+Slot 881973117
+    Slot info:
+        Description:      SoftHSM slot ID 0x3491d77d                                      
+        Manufacturer ID:  SoftHSM project                 
+        Hardware version: 2.6
+        Firmware version: 2.6
+        Token present:    yes
+    Token info:
+        Manufacturer ID:  SoftHSM project                 
+        Model:            SoftHSM v2      
+        Hardware version: 2.6
+        Firmware version: 2.6
+        Serial number:    154a2fa0b491d77d
+        Initialized:      yes
+        User PIN init.:   yes
+        Label:            DHRUBOTARA-EX2-TEST-CA          
+Slot 1
+    Slot info:
+        Description:      SoftHSM slot ID 0x1                                             
+        Manufacturer ID:  SoftHSM project                 
+        Hardware version: 2.6
+        Firmware version: 2.6
+        Token present:    yes
+    Token info:
+        Manufacturer ID:  SoftHSM project                 
+        Model:            SoftHSM v2      
+        Hardware version: 2.6
+        Firmware version: 2.6
+        Serial number:                    
+        Initialized:      no
+        User PIN init.:   no
+        Label:                                            
+
+CA Certificate:
+subject=C=BD, ST=Dhaka, O=Dhrubotara Diagnostics Ltd., OU=EX2 Token CA, CN=Dhrubotara EX2 SoftHSM Test CA
+issuer=C=BD, ST=Dhaka, O=Dhrubotara Diagnostics Ltd., OU=EX2 Token CA, CN=Dhrubotara EX2 SoftHSM Test CA
+serial=093E1137301DB15A2EF0A455308BEA5F21BE7831
+notBefore=Dec 18 21:02:54 2026 GMT
+notAfter=Dec 18 21:02:54 2027 GMT
+
+Issued Client Certificate Verification:
+lab/ex2-softhsm/issuance/test-client.cert.pem: OK
