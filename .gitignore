@@ -40,3 +40,17 @@ Thumbs.db
 backups/
 portal/submissions/*
 !portal/submissions/.gitkeep
+
+# EX4 isolated test CA runtime artifacts
+/lab/ex4-test-ca/*
+!/lab/ex4-test-ca/openssl.cnf
+
+# EX4 generated transparency evidence (preserve locally)
+/transparency/logs/*.jsonl
+/transparency/alerts/*.jsonl
+/transparency/alerts/*.before_repair
+/transparency/*.before_hardening
+
+# EX4 runtime lock files
+/transparency/alerts/.*.lock
+
