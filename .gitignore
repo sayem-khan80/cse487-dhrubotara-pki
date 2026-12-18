@@ -54,3 +54,10 @@ portal/submissions/*
 # EX4 runtime lock files
 /transparency/alerts/.*.lock
 
+
+# EX2 SoftHSM token storage (sensitive)
+/lab/ex2-softhsm/tokens/
+/lab/ex2-softhsm/issuance/test-client.key.pem
+
+# EX2 generated CA runtime state
+/lab/ex2-softhsm/test-ca/*.srl
