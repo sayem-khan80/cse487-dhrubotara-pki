@@ -1,0 +1,35 @@
+DHRUBOTARA DIAGNOSTICS LTD.
+EX4 - Certificate Issuance Transparency and Policy Validation
+=============================================================
+
+1. TRANSPARENCY LOG INTEGRITY
+{
+  "valid": true,
+  "events": 8,
+  "last_hash": "da327e4b747c6f42249da83327ead2b91e5a26149928e287c2a3dbedc4e3d1e1",
+  "message": "Log integrity verified."
+}
+
+2. AUTOMATED POLICY VALIDATION TESTS
+test_duplicate_alert_is_prevented (tests.test_ex4_transparency.EX4TransparencyTests.test_duplicate_alert_is_prevented) ... ok
+test_expired_certificate_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_expired_certificate_is_rejected) ... ok
+test_future_certificate_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_future_certificate_is_rejected) ... ok
+test_transparency_log_detects_tampering (tests.test_ex4_transparency.EX4TransparencyTests.test_transparency_log_detects_tampering) ... ok
+test_unexpected_san_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_unexpected_san_is_rejected) ... ok
+test_unknown_profile_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_unknown_profile_is_rejected) ... ok
+test_valid_client_certificate (tests.test_ex4_transparency.EX4TransparencyTests.test_valid_client_certificate) ... ok
+test_valid_pdf_signer_certificate (tests.test_ex4_transparency.EX4TransparencyTests.test_valid_pdf_signer_certificate) ... ok
+test_valid_server_certificate (tests.test_ex4_transparency.EX4TransparencyTests.test_valid_server_certificate) ... ok
+test_wrong_eku_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_wrong_eku_is_rejected) ... ok
+test_wrong_key_usage_is_rejected (tests.test_ex4_transparency.EX4TransparencyTests.test_wrong_key_usage_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.215s
+
+OK
+
+3. TRANSPARENCY LOG EVENT SUMMARY
+8 transparency/logs/issuance.jsonl
+
+4. POLICY ALERT SUMMARY
+5 transparency/alerts/policy_alerts.jsonl
