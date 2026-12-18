@@ -61,3 +61,4 @@ portal/submissions/*
 
 # EX2 generated CA runtime state
 /lab/ex2-softhsm/test-ca/*.srl
+/lab/ex2-softhsm/config/softhsm2.conf
