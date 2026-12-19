@@ -323,6 +323,12 @@ def main():
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.minimum_version = ssl.TLSVersion.TLSv1_2
 
+    # Allow only modern TLS 1.2 cipher suites.
+    # Excludes legacy CBC and static RSA key-exchange ciphers.
+    context.set_ciphers(
+        "ECDHE+AESGCM:ECDHE+CHACHA20"
+    )
+
     # Mutual TLS: client certificate is mandatory
     context.verify_mode = ssl.CERT_REQUIRED
 
