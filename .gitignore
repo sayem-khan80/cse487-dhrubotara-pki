@@ -65,3 +65,7 @@ portal/submissions/*
 
 # EX3 Post-Quantum private keys
 /lab/ex3-pqc/private/
+/lab/ex4-mainca-integration-test/
+
+# Transparency runtime lock files
+transparency/**/*.lock

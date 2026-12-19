@@ -1,0 +1,27 @@
+DHRUBOTARA PKI — EX4 FINAL CURRENT-STATE EVIDENCE
+Generated: 2026-12-19T09:24:07.626760+00:00
+
+1. ISSUANCE TRANSPARENCY LOG
+Events: 19
+Hash-chain valid: True
+Last hash: 5feb10043a4a79f1c5a7cc3f9f4d0e4f96f94548a921c56e42deefd12ea3a25e
+
+2. POLICY ALERT LOG
+Valid JSON records: 14
+Malformed CSR rejection records:
+3
+
+3. REGRESSION TEST
+Malformed CSR was rejected.
+Observed exit code: 1 (expected rejection).
+Issuance events after test: 19
+Policy alerts after test: 14
+Both JSONL files parse successfully.
+
+4. RESULT
+Current issuance log integrity: PASS
+Current policy alert JSONL integrity: PASS
+Current evidence snapshot: PASS
+
+Note: Earlier EX4 summary is retained as historical evidence.
+This file records the later current-state verification.

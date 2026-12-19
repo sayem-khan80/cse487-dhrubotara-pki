@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "logs" / "issuance.jsonl"
+LOCK_FILE = BASE_DIR / "logs" / ".issuance.lock"
 
 GENESIS_HASH = "0" * 64
 
@@ -36,45 +38,48 @@ def append_event(event_type, details):
     if "event_hash" in details or "previous_hash" in details:
         raise ValueError("Reserved hash fields cannot be supplied")
 
-    if LOG_FILE.exists():
-        result = verify_log()
-        if not result["valid"]:
-            raise RuntimeError("Log integrity check failed; refusing to append")
+    # Serialize all writers across verification, hashing and append.
+    with LOCK_FILE.open("a", encoding="utf-8") as lock:
+        os.chmod(LOCK_FILE, 0o600)
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
 
-    previous_hash = GENESIS_HASH
+        if LOG_FILE.exists():
+            result = verify_log()
+            if not result["valid"]:
+                raise RuntimeError(
+                    "Log integrity check failed; refusing to append"
+                )
 
-    if LOG_FILE.exists() and LOG_FILE.stat().st_size > 0:
-        with LOG_FILE.open("rb") as log:
-            for line in log:
-                if line.strip():
-                    previous_hash = json.loads(line)["event_hash"]
+        previous_hash = GENESIS_HASH
 
-    event = {
-        "event_type": event_type,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "details": details,
-        "previous_hash": previous_hash
-    }
+        if LOG_FILE.exists() and LOG_FILE.stat().st_size > 0:
+            with LOG_FILE.open("rb") as log:
+                for line in log:
+                    if line.strip():
+                        previous_hash = json.loads(line)["event_hash"]
 
-    event["event_hash"] = calculate_hash(event)
+        event = {
+            "event_type": event_type,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "details": details,
+            "previous_hash": previous_hash
+        }
 
-    line = canonical_json(event) + "\n"
+        event["event_hash"] = calculate_hash(event)
+        line = canonical_json(event) + "\n"
 
-    fd = os.open(
-        LOG_FILE,
-        os.O_WRONLY | os.O_CREAT | os.O_APPEND,
-        0o600
-    )
+        fd = os.open(
+            LOG_FILE,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600
+        )
 
-    try:
         with os.fdopen(fd, "a", encoding="utf-8") as log:
             log.write(line)
             log.flush()
             os.fsync(log.fileno())
-    except Exception:
-        raise
 
-    return event
+        return event
 
 
 def verify_log():

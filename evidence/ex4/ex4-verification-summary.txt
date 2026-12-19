@@ -1,0 +1,48 @@
+======================================
+EX4 - ISSUANCE TRANSPARENCY EVIDENCE
+Date: Sat Dec 19 04:54:01 AM UTC 2026
+======================================
+
+1. CSR VALIDATOR
+
+2. INTEGRATION WRAPPER
+
+3. ISSUED CERTIFICATE
+subject=C=BD, ST=Dhaka, O=Dhrubotara Diagnostics Ltd., OU=EX4 Testing, CN=EX4 Test Client
+issuer=C=BD, ST=Dhaka, O=Dhrubotara Diagnostics Ltd., OU=Isolated EX4 Testing, CN=Dhrubotara EX4 Test CA
+serial=1005
+notBefore=Dec 19 04:51:55 2026 GMT
+notAfter=Jan 18 04:51:55 2027 GMT
+X509v3 Extended Key Usage:
+    TLS Web Client Authentication
+
+4. CA SERIAL
+1006
+
+5. POLICY ALERT COUNT
+6 transparency/alerts/policy_alerts.jsonl
+
+6. TRANSPARENCY LOG VERIFICATION
+{
+  "valid": true,
+  "events": 10,
+  "last_hash": "6eb350fccc32c7a7caac0c4e701d8ff0da51488c608e56e664a3a99a31088849",
+  "message": "Log integrity verified."
+}
+
+7. GIT STATUS
+ M .gitignore
+?? evidence/ex4/
+?? transparency/csr_validator.py
+?? transparency/issue_certificate_integration.py
+
+8. GITIGNORE DIFF
+diff --git a/.gitignore b/.gitignore
+index d251689..533d7eb 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -65,3 +65,4 @@ portal/submissions/*
+
+ # EX3 Post-Quantum private keys
+ /lab/ex3-pqc/private/
++/lab/ex4-mainca-integration-test/

@@ -1,0 +1,67 @@
+EX4 CSR VALIDATOR HARDENING TESTS
+Date: Sat Dec 19 05:31:57 AM UTC 2026
+
+1. VALID CSR
+{
+  "event_type": "CSR_POLICY_VALIDATION",
+  "certificate": null,
+  "csr": "lab/ex4-mainca-integration-test/csr/test-client.csr.pem",
+  "serial": null,
+  "subject": "CN=EX4 Test Client,OU=EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "issuer": "CN=Dhrubotara EX4 Test CA,OU=Isolated EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "profile": "client_cert",
+  "sha256_fingerprint": "065b6d523f14bd6faae14bf87dcd340ef30bc6e22b3d54954f6ded122f60b076",
+  "timestamp": "2026-12-19T05:31:58.092808+00:00",
+  "policy_status": "COMPLIANT",
+  "violations": []
+}
+
+PASS: CSR complies with pre-issuance policy.
+
+2. WEAK RSA CSR
+{
+  "event_type": "CSR_POLICY_VALIDATION",
+  "certificate": null,
+  "csr": "lab/ex4-mainca-integration-test/csr/weak-client.csr.pem",
+  "serial": null,
+  "subject": "CN=Weak Key Test Client,OU=EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "issuer": "CN=Dhrubotara EX4 Test CA,OU=Isolated EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "profile": "client_cert",
+  "sha256_fingerprint": "3d7154be9491b0c32f8caac43a0e1752b1cc221d2d5aac19bbb8df72f4e2a3d5",
+  "timestamp": "2026-12-19T05:31:58.510635+00:00",
+  "policy_status": "VIOLATION",
+  "violations": [
+    "RSA key too weak: 1024 bits (minimum 2048)"
+  ]
+}
+
+ALERT: CSR violates issuance policy.
+Weak CSR exit code: 2
+
+3. STRONG RSA WITH UNKNOWN CRITICAL EXTENSION
+{
+  "event_type": "CSR_POLICY_VALIDATION",
+  "certificate": null,
+  "csr": "lab/ex4-mainca-integration-test/csr/unknown-critical-strong.csr.pem",
+  "serial": null,
+  "subject": "CN=Unknown Critical Extension Test,OU=EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "issuer": "CN=Dhrubotara EX4 Test CA,OU=Isolated EX4 Testing,O=Dhrubotara Diagnostics Ltd.,ST=Dhaka,C=BD",
+  "profile": "client_cert",
+  "sha256_fingerprint": "a3c83c88d6b2ba7b97a803d1575097314fb1cfd54db4f0c236f74ef17cb7a6c4",
+  "timestamp": "2026-12-19T05:31:58.935056+00:00",
+  "policy_status": "VIOLATION",
+  "violations": [
+    "Unknown critical CSR extension: 1.2.3.4.5.6.7"
+  ]
+}
+
+ALERT: CSR violates issuance policy.
+Unknown critical extension exit code: 2
+
+4. TRANSPARENCY LOG
+{
+  "valid": true,
+  "events": 14,
+  "last_hash": "38a38c1de50016cf412bca02824223aa89c1fb72d75e3be112794014b5682513",
+  "message": "Log integrity verified."
+}

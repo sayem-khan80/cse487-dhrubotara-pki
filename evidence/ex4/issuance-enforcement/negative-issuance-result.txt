@@ -1,0 +1,21 @@
+EX4 NEGATIVE CERTIFICATE ISSUANCE TEST
+
+Test: Unauthorized Organization CSR
+CSR: invalid-org.csr.pem
+
+Pre-issuance validation: VIOLATION
+Detected violation: Subject mismatch: organizationName
+
+Wrapper exit code: 2
+Certificate output: NOT CREATED
+
+CA serial before test: 1006
+CA serial after test: 1006
+
+CA database SHA-256 before:
+ad43bca7bd9402483774e05a080414b46d047290b6e24e10aaf39069b6f3d48d
+
+CA database SHA-256 after:
+ad43bca7bd9402483774e05a080414b46d047290b6e24e10aaf39069b6f3d48d
+
+Result: PASS
