@@ -1,0 +1,4 @@
+{
+    "error": "Forbidden",
+    "message": "Client is not authorised to access reports"
+}

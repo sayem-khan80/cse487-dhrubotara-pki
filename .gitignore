@@ -69,3 +69,10 @@ portal/submissions/*
 
 # Transparency runtime lock files
 transparency/**/*.lock
+
+# Local source-code backups and verification snapshots
+*.bak-*
+*.verified-*
+
+# Never commit test client private keys
+tests/unauthorized-client/private/

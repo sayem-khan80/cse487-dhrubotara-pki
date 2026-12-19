@@ -139,13 +139,38 @@ class SecureHandler(BaseHTTPRequestHandler):
 
         if path == "/api/reports":
             try:
+                authorised_clients = {
+                    "Dhrubotara Branch Client 02"
+                }
+
+                if client not in authorised_clients:
+                    self.send_json(403, {
+                        "error": "Forbidden",
+                        "message": "Client is not authorised to access reports"
+                    })
+                    return
+
                 reports = []
                 REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
                 for report_file in sorted(REPORT_DIR.glob("*.json")):
-                    reports.append(json.loads(report_file.read_text(encoding="utf-8")))
-                self.send_json(200, {"total": len(reports), "reports": reports})
+                    report = json.loads(
+                        report_file.read_text(encoding="utf-8")
+                    )
+
+                    if report.get("submitted_by") == client:
+                        reports.append(report)
+
+                self.send_json(200, {
+                    "total": len(reports),
+                    "reports": reports
+                })
+
             except (OSError, json.JSONDecodeError):
-                self.send_json(500, {"error": "Could not read reports"})
+                self.send_json(500, {
+                    "error": "Could not read reports"
+                })
+
             return
 
         if path == "/api/health":
@@ -294,45 +319,50 @@ class SecureHandler(BaseHTTPRequestHandler):
         print("[HTTPS]", format % args)
 
 
-context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-context.minimum_version = ssl.TLSVersion.TLSv1_2
+def main():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
 
-# Mutual TLS: client certificate is mandatory
-context.verify_mode = ssl.CERT_REQUIRED
+    # Mutual TLS: client certificate is mandatory
+    context.verify_mode = ssl.CERT_REQUIRED
 
-# Server certificate and private key
-context.load_cert_chain(
-    SERVER_CERT,
-    SERVER_KEY,
-    password=lambda: getpass.getpass(
-        "Server private key passphrase: "
+    # Server certificate and private key
+    context.load_cert_chain(
+        SERVER_CERT,
+        SERVER_KEY,
+        password=lambda: getpass.getpass(
+            "Server private key passphrase: "
+        )
     )
-)
 
-# Trusted Root CA
-context.load_verify_locations(cafile=ROOT_CA)
+    # Trusted Root CA
+    context.load_verify_locations(cafile=ROOT_CA)
 
-# Issuing CA CRL
-context.load_verify_locations(cafile=ISSUING_CRL)
-context.verify_flags |= ssl.VERIFY_CRL_CHECK_LEAF
+    # Issuing CA CRL
+    context.load_verify_locations(cafile=ISSUING_CRL)
+    context.verify_flags |= ssl.VERIFY_CRL_CHECK_LEAF
 
-server = HTTPServer(("127.0.0.1", 8443), SecureHandler)
-server.socket = context.wrap_socket(
-    server.socket,
-    server_side=True
-)
+    server = HTTPServer(("127.0.0.1", 8443), SecureHandler)
+    server.socket = context.wrap_socket(
+        server.socket,
+        server_side=True
+    )
 
-print("Dhrubotara Secure API running on port 8443")
-print("TLS: ENABLED")
-print("Client certificate authentication: REQUIRED")
-print("CRL verification: ENABLED")
-print("GET  /api/health")
-print("GET  /api/client")
-print("POST /api/reports")
+    print("Dhrubotara Secure API running on port 8443")
+    print("TLS: ENABLED")
+    print("Client certificate authentication: REQUIRED")
+    print("CRL verification: ENABLED")
+    print("GET  /api/health")
+    print("GET  /api/client")
+    print("POST /api/reports")
 
-try:
-    server.serve_forever()
-except KeyboardInterrupt:
-    print("\nServer stopped.")
-finally:
-    server.server_close()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nServer stopped.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

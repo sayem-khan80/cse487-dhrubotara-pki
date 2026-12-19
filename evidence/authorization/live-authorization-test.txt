@@ -1,0 +1,13 @@
+DHRUBOTARA PKI - LIVE AUTHORIZATION TEST
+2026-12-19T18:59:37+06:00
+
+Client02: Authorized client
+Expected HTTP: 200
+Previously verified HTTP: 200
+
+Client03: Trusted but unauthorized client
+Actual HTTP: 403
+{
+    "error": "Forbidden",
+    "message": "Client is not authorised to access reports"
+}
