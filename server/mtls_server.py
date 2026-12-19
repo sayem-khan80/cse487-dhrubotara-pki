@@ -31,6 +31,13 @@ def get_client_identity(cert):
 
 class SecureHandler(BaseHTTPRequestHandler):
 
+    def end_headers(self):
+        self.send_header(
+            "Strict-Transport-Security",
+            "max-age=31536000"
+        )
+        super().end_headers()
+
     def send_json(self, status, data):
         body = json.dumps(data, indent=4).encode()
 
