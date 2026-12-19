@@ -76,3 +76,13 @@ transparency/**/*.lock
 
 # Never commit test client private keys
 tests/unauthorized-client/private/
+
+# EX4 isolated integration test: publish public test artifacts only
+!/lab/ex4-mainca-integration-test/
+!/lab/ex4-mainca-integration-test/**
+/lab/ex4-mainca-integration-test/private/
+/lab/ex4-mainca-integration-test/index.txt
+/lab/ex4-mainca-integration-test/index.txt.attr
+/lab/ex4-mainca-integration-test/serial
+/lab/ex4-mainca-integration-test/crlnumber
+/lab/ex4-mainca-integration-test/*.old

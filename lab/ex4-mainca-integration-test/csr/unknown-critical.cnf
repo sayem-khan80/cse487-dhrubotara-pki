@@ -1,0 +1,14 @@
+[req]
+prompt = no
+distinguished_name = dn
+req_extensions = requested_extensions
+
+[dn]
+C = BD
+ST = Dhaka
+O = Dhrubotara Diagnostics Ltd.
+OU = EX4 Testing
+CN = Unknown Critical Extension Test
+
+[requested_extensions]
+1.2.3.4.5.6.7 = critical,DER:01:01:FF
