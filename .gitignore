@@ -86,3 +86,23 @@ tests/unauthorized-client/private/
 /lab/ex4-mainca-integration-test/serial
 /lab/ex4-mainca-integration-test/crlnumber
 /lab/ex4-mainca-integration-test/*.old
+
+# EX4 isolated test CA: allow selected public test artifacts only
+!/lab/ex4-test-ca/
+!/lab/ex4-test-ca/certs/
+!/lab/ex4-test-ca/certs/test-ca.cert.pem
+!/lab/ex4-test-ca/certs/test-client.cert.pem
+!/lab/ex4-test-ca/certs/bad-client.cert.pem
+!/lab/ex4-test-ca/certs/wrapper-client.cert.pem
+!/lab/ex4-test-ca/certs/wrapper-bad-client.cert.pem
+!/lab/ex4-test-ca/crl/
+!/lab/ex4-test-ca/crl/ex4-test-ca.crl.pem
+!/lab/ex4-test-ca/csr/
+!/lab/ex4-test-ca/csr/test-client.csr.pem
+
+# Keep all EX4 Test CA private keys and operational state ignored
+/lab/ex4-test-ca/private/
+/lab/ex4-test-ca/index.txt*
+/lab/ex4-test-ca/serial*
+/lab/ex4-test-ca/crlnumber*
+/lab/ex4-test-ca/newcerts/
